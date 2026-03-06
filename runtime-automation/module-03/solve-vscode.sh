@@ -22,6 +22,10 @@ su - $USER -c 'cat >/home/rhel/resource.yml << EOF
               name: ChapelHill-community
               rw: true
 
+    - name: save running configuration to startup
+      cisco.ios.config:
+        save_when: modified
+
 EOF
 cat /home/rhel/resource.yml'
 su - $USER -c 'ansible-navigator run /home/rhel/resource.yml --mode stdout'

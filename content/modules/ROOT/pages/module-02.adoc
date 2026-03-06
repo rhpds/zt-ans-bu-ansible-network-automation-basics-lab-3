@@ -68,6 +68,10 @@ Ansible Playbooks are https://yaml.org/[YAML files]. YAML is a structured encodi
             - acl_v4: acl_uq
               name: ChapelHill-community
               rw: true
+
+    - name: save running configuration to startup
+      cisco.ios.config:
+        save_when: modified
 ----
 
 == Step 2 - Examine the Ansible Playbook
@@ -110,6 +114,10 @@ Ansible Playbooks are https://yaml.org/[YAML files]. YAML is a structured encodi
           - acl_v4: acl_uq
             name: ChapelHill-community
             rw: true
+
+  - name: save running configuration to startup
+    cisco.ios.config:
+      save_when: modified
 ----
 +
 [NOTE]
